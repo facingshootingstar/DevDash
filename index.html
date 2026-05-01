@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDash — GitHub Profile Dashboard</title>
+    <meta name="description" content="Dynamic GitHub profile dashboard that visualizes your repos, languages, and contribution stats.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="search-group">
+                <input type="text" id="username-input" class="input input-lg" placeholder="Enter GitHub username..." value="facingshootingstar">
+                <button class="btn btn-primary btn-lg" onclick="loadProfile()">→ Load Profile</button>
+            </div>
+            <p class="hero-desc">Visualize any GitHub profile with beautiful charts and stats</p>
+        </div>
+    </header>
+
+    <!-- Dashboard (hidden until loaded) -->
+    <main class="dashboard" id="dashboard" style="display:none">
+        <!-- Profile Card -->
+        <section class="profile-card" id="profile-card"></section>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid" id="stats-grid"></section>
+
+        <!-- Language Chart -->
+        <section class="card-row">
+            <div class="card card-flex">
+                <h3 class="card-title">🎨 Language Distribution</h3>
+                <div class="lang-chart" id="lang-chart"></div>
+            </div>
+            <div class="card card-flex">
+                <h3 class="card-title">📅 Repository Timeline</h3>
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </section>
+
+        <!-- Repo Grid -->
+        <section class="section">
+            <h2 class="section-title">📂 Repositories <span class="count" id="repo-count"></span></h2>
+            <div class="repo-grid" id="repo-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>DevDash — Open source GitHub profile visualizer • <a href="https://github.com/facingshootingstar/DevDash">GitHub</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
